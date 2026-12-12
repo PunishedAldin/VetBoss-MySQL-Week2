@@ -269,7 +269,7 @@ app.get('/ticket-notes/:ticketId', async (req, res) => {
 });
 
 // GET /activity-logs - returns all activity logs from mongdb
-app.get('/activity_logs', async (req, res) => {
+app.get('/activity-logs', async (req, res) => {
     try {
         const mongoDb = getMongo();
         const logs = await mongoDb
@@ -287,7 +287,7 @@ app.get('/activity_logs', async (req, res) => {
 // -----------------------------------------------------MONGODB POST ROUTES------------------------------------------
 
 // POST /ticket_notes - adds a note to a ticket in mongodb
-app.post('/ticket_notes', async (req, res) => {
+app.post('/ticket-notes', async (req, res) => {
     const {ticket_id, note, added_by} = req.body;
 
     if (!ticket_id || !note || !added_by) {
